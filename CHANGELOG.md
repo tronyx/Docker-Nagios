@@ -6,6 +6,10 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 ## Unreleased
 
+Nothing yet.
+
+## 2026-12-01 · [#80](https://github.com/tronyx/Docker-Nagios/pull/80)
+
 ### Project
 
 - The build retries its downloads when they fail. Before, one brief error from GitHub stopped the whole build, as it did for the first `master` build of #79.
