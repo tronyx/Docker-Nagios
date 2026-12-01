@@ -107,16 +107,25 @@ COPY --chmod=755 <<'EOF' /usr/local/bin/git-fetch-commit
 #!/bin/sh
 set -eu
 url=$1 commit=$2 dir=$3 tag=${4:-}
+fetch() {
+    n=1
+    until git -C "$dir" fetch -q --depth 1 "$url" "$@"; do
+        [ "$n" -lt 4 ] || return 1
+        echo "$url: fetch failed, retrying in $((n * 10))s" >&2
+        sleep $((n * 10))
+        n=$((n + 1))
+    done
+}
 git init -q "$dir"
 if [ -n "$tag" ]; then
-    git -C "$dir" fetch -q --depth 1 "$url" "refs/tags/$tag:refs/tags/$tag"
+    fetch "refs/tags/$tag:refs/tags/$tag"
     tagged=$(git -C "$dir" rev-parse "refs/tags/$tag^{commit}")
     if [ "$tagged" != "$commit" ]; then
         echo "$url: tag $tag is $tagged, but the pinned commit is $commit" >&2
         exit 1
     fi
 else
-    git -C "$dir" fetch -q --depth 1 "$url" "$commit"
+    fetch "$commit"
 fi
 git -C "$dir" checkout -q "$commit"
 EOF
@@ -210,8 +219,8 @@ RUN cd /tmp && \
 RUN cd /tmp && \
     git-fetch-commit https://github.com/NagiosEnterprises/nsca.git ${NSCA_COMMIT} nsca nsca-${NSCA_VERSION} && \
     cd nsca && \
-    wget -q -O config.guess "https://raw.githubusercontent.com/spack/gnuconfig/${GNUCONFIG_COMMIT}/config.guess" && \
-    wget -q -O config.sub "https://raw.githubusercontent.com/spack/gnuconfig/${GNUCONFIG_COMMIT}/config.sub" && \
+    wget -q --tries=5 --waitretry=10 --retry-on-http-error=429,500,502,503,504 -O config.guess "https://raw.githubusercontent.com/spack/gnuconfig/${GNUCONFIG_COMMIT}/config.guess" && \
+    wget -q --tries=5 --waitretry=10 --retry-on-http-error=429,500,502,503,504 -O config.sub "https://raw.githubusercontent.com/spack/gnuconfig/${GNUCONFIG_COMMIT}/config.sub" && \
     echo "${GNUCONFIG_GUESS_SHA256}  config.guess" | sha256sum -c - && \
     echo "${GNUCONFIG_SUB_SHA256}  config.sub" | sha256sum -c - && \
     ./configure \
@@ -438,11 +447,11 @@ RUN missing=$( { find ${NAGIOS_HOME}/bin ${NAGIOS_HOME}/sbin ${NAGIOS_HOME}/libe
 # Install NCPA and NagiosTV
 ARG NCPA_CHECK_SHA256=7b8a2634b8ca1cdd9479e9d1841fd5c49f471097d2ed3006c89338bdeba04c50
 ARG NAGIOSTV_SHA256=842cece3b9237ed2089b910e534f3b91c777001b2cea4e22afce38b6f8429045
-RUN wget -q -O ${NAGIOS_HOME}/libexec/check_ncpa.py https://raw.githubusercontent.com/NagiosEnterprises/ncpa/v${NCPA_VERSION}/client/check_ncpa.py && \
+RUN wget -q --tries=5 --waitretry=10 --retry-on-http-error=429,500,502,503,504 -O ${NAGIOS_HOME}/libexec/check_ncpa.py https://raw.githubusercontent.com/NagiosEnterprises/ncpa/v${NCPA_VERSION}/client/check_ncpa.py && \
     echo "${NCPA_CHECK_SHA256}  ${NAGIOS_HOME}/libexec/check_ncpa.py" | sha256sum -c - && \
     chmod 755 ${NAGIOS_HOME}/libexec/check_ncpa.py && \
     cd /tmp && \
-    wget -q https://github.com/chriscareycode/nagiostv-react/releases/download/v${NAGIOSTV_VERSION}/nagiostv-${NAGIOSTV_VERSION}.tar.gz && \
+    wget -q --tries=5 --waitretry=10 --retry-on-http-error=429,500,502,503,504 https://github.com/chriscareycode/nagiostv-react/releases/download/v${NAGIOSTV_VERSION}/nagiostv-${NAGIOSTV_VERSION}.tar.gz && \
     echo "${NAGIOSTV_SHA256}  nagiostv-${NAGIOSTV_VERSION}.tar.gz" | sha256sum -c - && \
     tar --no-same-owner --no-same-permissions -xf nagiostv-${NAGIOSTV_VERSION}.tar.gz -C ${NAGIOS_HOME}/share/ && \
     rm nagiostv-${NAGIOSTV_VERSION}.tar.gz && \
