@@ -6,6 +6,10 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 ## Unreleased
 
+Nothing yet.
+
+## 2026-12-01 · [#79](https://github.com/tronyx/Docker-Nagios/pull/79)
+
 ### Security
 
 - The image is rebuilt with updated Ubuntu packages. This fixes 65 CVEs, all of them medium. The scan counts each CVE once for each package that has it, so it showed 122 alerts:
