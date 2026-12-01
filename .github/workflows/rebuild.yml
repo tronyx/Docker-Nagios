@@ -1,0 +1,28 @@
+name: rebuild
+
+# Ubuntu publishes security fixes without anything in this repo changing, and the cached
+# apt-get layer would keep the old packages, so rebuild both branches from scratch weekly,
+# the day before the scan. Each build still smoke-tests and scans before it publishes.
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    if: github.repository == 'tronyx/Docker-Nagios'
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write
+    steps:
+      # workflow_dispatch is the one event the built-in token can start other workflow runs with
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for branch in master develop; do
+            gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f no_cache=true
+            echo "Started a no-cache build of $branch"
+          done

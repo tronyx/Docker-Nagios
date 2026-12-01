@@ -9,6 +9,12 @@ on:
     branches:
       - master
       - develop
+  workflow_dispatch:
+    inputs:
+      no_cache:
+        description: Rebuild every layer, to pick up Ubuntu package fixes the cache holds back
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -65,6 +71,7 @@ jobs:
         id: prep
         env:
           HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          NO_CACHE_INPUT: ${{ inputs.no_cache }}
         run: |
           # GITHUB_REF is refs/pull/N/merge on PRs, which isn't a valid tag and has no cache of its own
           if [[ "${GITHUB_EVENT_NAME}" == pull_request ]]; then
@@ -87,8 +94,9 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "branch=${REF_NAME}" >> "$GITHUB_OUTPUT"
-          # "[no-cache]" in a pushed commit's message rebuilds every layer, e.g. to pick up package fixes the cache holds back
-          if [[ "${GITHUB_EVENT_NAME}" == push && "${HEAD_COMMIT_MESSAGE}" == *'[no-cache]'* ]]; then
+          # "[no-cache]" in a pushed commit's message, or a run started with no_cache, rebuilds every layer
+          if [[ "${GITHUB_EVENT_NAME}" == push && "${HEAD_COMMIT_MESSAGE}" == *'[no-cache]'* ]] ||
+            [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch && "${NO_CACHE_INPUT}" == true ]]; then
             echo "nocache=true" >> "$GITHUB_OUTPUT"
             echo "cache_from=" >> "$GITHUB_OUTPUT"
           else

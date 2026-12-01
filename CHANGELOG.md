@@ -15,6 +15,11 @@ The project doesn't use version numbers of its own. Each entry is one merge into
   - LibTIFF: 2 CVEs (`libtiff6` 4.7.0-3ubuntu5 → 4.7.0-3ubuntu5.1).
   - libXrender: 1 CVE (`libxrender1` 1:0.9.12-1build1 → 1:0.9.12-1ubuntu0.26.04.1).
 
+### Project
+
+- A new `rebuild` workflow rebuilds `master` and `develop` from scratch every Monday, the day before the weekly scan. The published images now get Ubuntu's security fixes within a week, without a `[no-cache]` commit. The `build` workflow can also be run by hand from the Actions tab, with or without the cache.
+- Dependabot opens a weekly pull request against `develop` that updates the GitHub Actions the workflows use, including their SHA pins.
+
 ## 2026-11-23 · [#78](https://github.com/tronyx/Docker-Nagios/pull/78)
 
 ### Security
