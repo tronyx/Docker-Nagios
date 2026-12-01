@@ -8,6 +8,22 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 Nothing yet.
 
+## 2026-12-01 · [#79](https://github.com/tronyx/Docker-Nagios/pull/79)
+
+### Security
+
+- The image is rebuilt with updated Ubuntu packages. This fixes 65 CVEs, all of them medium. The scan counts each CVE once for each package that has it, so it showed 122 alerts:
+  - `rsync`: 33 CVEs (3.4.1+ds1-7ubuntu0.3 → 3.5.2+ds1-2ubuntu0.26.04.1).
+  - Kerberos: 19 CVEs (`libkrb5-3`, `libkrb5support0`, `libk5crypto3` and `libgssapi-krb5-2` 1.22.1-2ubuntu4.1 → 1.22.1-2ubuntu4.3).
+  - Expat: 10 CVEs (`libexpat1` 2.7.4-1ubuntu0.2 → 2.7.4-1ubuntu0.3).
+  - LibTIFF: 2 CVEs (`libtiff6` 4.7.0-3ubuntu5 → 4.7.0-3ubuntu5.1).
+  - libXrender: 1 CVE (`libxrender1` 1:0.9.12-1build1 → 1:0.9.12-1ubuntu0.26.04.1).
+
+### Project
+
+- A new `rebuild` workflow rebuilds `master` and `develop` from scratch every Monday, the day before the weekly scan. The published images now get Ubuntu's security fixes within a week, without a `[no-cache]` commit. The `build` workflow can also be run by hand from the Actions tab, with or without the cache.
+- Dependabot opens a weekly pull request against `develop` that updates the GitHub Actions the workflows use, including their SHA pins.
+
 ## 2026-11-23 · [#78](https://github.com/tronyx/Docker-Nagios/pull/78)
 
 ### Security

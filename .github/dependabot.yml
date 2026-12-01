@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Moves each action's SHA pin and its version comment together
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns:
+          - '*'
