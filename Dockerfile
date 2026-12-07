@@ -15,7 +15,7 @@ ARG NCPA_VERSION=3.5.1
 ARG NAGIOSTV_VERSION=0.10.0
 
 # Multi-arch index digest, so the same value works for amd64 and arm64
-ARG BASE_IMAGE=ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+ARG BASE_IMAGE=ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 ############################
 # Builder stage: build Nagios and its plugins from source
