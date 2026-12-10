@@ -48,7 +48,7 @@ Nagios Core running on Ubuntu 26.04 LTS with NagiosGraph, NRPE, NCPA, NSCA and N
 
 | Product | Version |
 | ------- | ------- |
-| [Nagios Core](https://github.com/NagiosEnterprises/nagioscore/releases) | 4.5.14 |
+| [Nagios Core](https://github.com/NagiosEnterprises/nagioscore/releases) | 4.5.15 |
 | [Nagios Plugins](https://github.com/nagios-plugins/nagios-plugins) | 2.5 |
 | [NRPE](https://github.com/NagiosEnterprises/nrpe) | 4.2.0 |
 | [NCPA](https://github.com/NagiosEnterprises/ncpa) | 3.5.1 |

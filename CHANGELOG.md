@@ -6,7 +6,12 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 ## Unreleased
 
-Nothing yet.
+### Security
+
+- Nagios Core is updated to [4.5.15](https://github.com/NagiosEnterprises/nagioscore/blob/nagios-4.5.15/Changelog). It fixes these security problems in the web interface:
+  - The JSON CGIs were missing authorization checks.
+  - The JSON CGIs could read outside a buffer, and the JSON escaping could overflow a buffer on invalid multibyte input.
+  - The CSRF cookie used weak random numbers.
 
 ## 2026-12-01 · [#80](https://github.com/tronyx/Docker-Nagios/pull/80)
 
