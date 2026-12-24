@@ -6,6 +6,10 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 ## Unreleased
 
+Nothing yet.
+
+## 2026-12-24 · [#84](https://github.com/tronyx/Docker-Nagios/pull/84)
+
 ### Security
 
 - The image is rebuilt with updated Ubuntu packages. This fixes 23 CVEs. The scan rates the PHP and Kerberos CVEs as medium. The glibc CVEs are too new for the scan to know them.
