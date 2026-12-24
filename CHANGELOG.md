@@ -8,6 +8,10 @@ The project doesn't use version numbers of its own. Each entry is one merge into
 
 ### Security
 
+- The image is rebuilt with updated Ubuntu packages. This fixes 23 CVEs. The scan rates the PHP and Kerberos CVEs as medium. The glibc CVEs are too new for the scan to know them.
+  - PHP: 14 CVEs (`php8.5-cli`, `php8.5-common`, `php8.5-gd`, `php8.5-readline` and `libapache2-mod-php8.5` 8.5.4-0ubuntu1.8 → 8.5.4-0ubuntu1.9).
+  - Kerberos: 6 CVEs (`libkrb5-3`, `libk5crypto3`, `libkrb5support0` and `libgssapi-krb5-2` 1.22.1-2ubuntu4.3 → 1.22.1-2ubuntu4.4).
+  - glibc: CVE-2026-146837, CVE-2026-146838 and CVE-2026-148716 (`libc6`, `libc-bin` and `libc-gconv-modules-extra` 2.43-2ubuntu2.8 → 2.43-2ubuntu2.9).
 - Nagios Core is updated to [4.5.15](https://github.com/NagiosEnterprises/nagioscore/blob/nagios-4.5.15/Changelog). It fixes these security problems in the web interface:
   - The JSON CGIs were missing authorization checks.
   - The JSON CGIs could read outside a buffer, and the JSON escaping could overflow a buffer on invalid multibyte input.
